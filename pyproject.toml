@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "trellis-common"
+version = "1.0.0"
+description = "The plumbing every Trellis Tools module shares: who is signed in, and showing a file"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { file = "LICENSE" }
+# Nothing. It reads SQLite from the standard library and talks to the converter over
+# urllib; a module's web framework is the module's business.
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.3", "flask>=3.0"]
+
+[tool.setuptools]
+packages = ["trellis_common"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
